@@ -1,0 +1,139 @@
+# PolyMaestro host simulator verification suite
+wait 900
+expect slot 0
+expect page 0
+expect resmode 2
+expect ens 3
+
+# 1. Play lush 8-voice chord on P00 (VOX HUMANA) & capture HOME + Resonator/Ladder visualizer
+wav vox_humana.wav
+midi 90 2D 64
+midi 90 34 62
+midi 90 39 68
+midi 90 3C 6C
+midi 90 40 70
+midi 90 43 6E
+midi 90 47 6A
+midi 90 4C 68
+wait 240
+expect voices 8
+shot screen-home.png
+wait 420
+midi 80 2D 00
+midi 80 34 00
+midi 80 39 00
+midi 80 3C 00
+midi 80 40 00
+midi 80 43 00
+midi 80 47 00
+midi 80 4C 00
+wait 450
+wavstop
+expect peak_db_min -26
+
+# 2. P16 (ANGEL CHOIR): Symphony Ensemble + Cathedral Octave Shimmer Halo!
+midi C0 10 00
+wait 50
+expect slot 16
+expect shimmer 58
+wav angel_choir.wav
+midi 90 30 68
+midi 90 37 64
+midi 90 3C 6C
+midi 90 40 6A
+midi 90 47 6E
+wait 520
+midi 80 30 00
+midi 80 37 00
+midi 80 3C 00
+midi 80 40 00
+midi 80 47 00
+wait 520
+wavstop
+expect peak_db_min -26
+
+# 3. P24 (OXYGENE PAD): 6-Stage Stereo Analog Phaser + Symphony String Machine
+midi C0 18 00
+wait 50
+expect slot 24
+expect phaser 88
+wav oxygene_pad.wav
+midi 90 39 6A
+midi 90 40 6C
+midi 90 43 6E
+midi 90 48 6A
+wait 500
+midi 80 39 00
+midi 80 40 00
+midi 80 43 00
+midi 80 48 00
+wait 450
+wavstop
+expect peak_db_min -26
+
+# 4. Verify all 56 factory slots reachable (P55 = INIT MAESTR)
+midi C0 37 00
+wait 50
+expect slot 55
+
+# 5. Inspect 3-Band Resonator & 3-Phase Lush FX screens
+midi C0 00 00
+wait 50
+tap SEL
+wait 40
+tap SEL
+wait 60
+expect page 4
+shot screen-reso.png
+
+tap FX
+wait 60
+expect page 8
+turn K4 4
+wait 60
+expect dirty 1
+shot screen-lush.png
+
+# 6. Save customized patch to User slot U03 (slot 59) & verify persistence across reboot
+tap SAVE
+wait 50
+expect savemode 1
+turn PRESET 3
+turn K1 1
+wait 50
+shot screen-save.png
+tap SAVE
+wait 80
+expect savemode 0
+expect dirty 0
+expect slot 59
+reboot
+wait 900
+expect slot 59
+expect reverb 60
+
+# 7. Press SEQ bank toggle -> jumps to Factory P03 (STRINGS 3) untouched!
+tap SEQ
+wait 60
+expect slot 3
+
+# 8. Built-in 1978 Polymoog Demo + MIDI CC control
+midi C0 00 00
+wait 40
+tap PLAY
+wait 60
+expect demo 1
+wav demo.wav
+wait 950
+wavstop
+expect peak_db_min -26
+tap PLAY
+wait 40
+expect demo 0
+
+midi B0 4A 64
+wait 40
+expect cutoff 79
+midi B0 5C 7F
+wait 40
+expect shimmer 100
