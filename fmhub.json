@@ -1,0 +1,10 @@
+{
+  "displayname": "PolyMaestro",
+  "what": "Lush emulation of the classic Polymoog 203a and 280a divide-down polysynth with dual saw and pulse oscillators, three-band resonator bank, ladder filter, string ensemble chorus, shimmer reverb, 48 factory presets, and 64 user slots.",
+  "author": "Maestro Aamann",
+  "kinds": [
+    "synth"
+  ],
+  "image": "docs/img/screen-home.png",
+  "color": "#FFB84D"
+}

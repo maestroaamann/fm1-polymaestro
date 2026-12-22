@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "polymaestro",
+  "name": "PolyMaestro",
+  "author": "Maestro Aamann",
+  "license": "MPL-2.0",
+  "tagline": "Lush 8-voice Polymoog 203a/280a emulation with 3-band Resonator, 24dB Ladder, Solina Ensemble, 6-stage Phaser, and Cathedral Shimmer Reverb",
+  "description": "Lush 8-voice Polymoog 203a/280a synthesizer emulation for M-VAVE FM-1 with dual-rank Saw/PWM/Sub oscillators, per-voice 24dB Moog Ladder VCF, 3-band stereo Resonator filter bank, 3-phase Solina Ensemble, 6-stage stereo analog Phaser, tape echo, Cathedral Shimmer Reverb, 56 factory presets (16 original + 40 new), and 64 saveable user slots.",
+  "tags": ["synth", "ambient", "chords", "midi"],
+  "install": "https://github.com/maestroaamann/fm1-polymaestro/releases/latest",
+  "source": "https://github.com/maestroaamann/fm1-polymaestro",
+  "screenshot": "docs/img/screen-home.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["bluetooth-midi", "usb-audio-in", "usb-audio-out", "velocity", "pressure", "screen-reader", "companion"]
+  }
+}
